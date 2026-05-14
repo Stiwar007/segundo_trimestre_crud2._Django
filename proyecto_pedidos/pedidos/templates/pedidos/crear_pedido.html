@@ -1,0 +1,79 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="mb-4">
+    <h2 class="page-title mb-1">Crear Pedido</h2>
+    <p class="page-subtitle mb-0">Completa el formulario y agrega los productos que vas a comprar.</p>
+</div>
+
+<form method="POST" class="card p-4 shadow app-form">
+    {% csrf_token %}
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="mb-4">
+                {{ form.as_p }}
+            </div>
+
+            <div class="purchase-builder">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                    <div>
+                        <h3 class="h5 mb-1">Que vas a comprar</h3>
+                        <p class="page-subtitle mb-0">Selecciona producto y cantidad en cada fila.</p>
+                    </div>
+                </div>
+
+                {{ formset.management_form }}
+                {% if formset.non_form_errors %}
+                <div class="alert alert-danger py-2">
+                    {{ formset.non_form_errors }}
+                </div>
+                {% endif %}
+
+                <div class="purchase-grid">
+                    {% for detalle_form in formset %}
+                    <div class="purchase-row">
+                        {{ detalle_form.id }}
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-8">
+                                <label class="form-label">Producto</label>
+                                {{ detalle_form.producto }}
+                                {% if detalle_form.producto.errors %}
+                                <div class="text-danger small mt-1">{{ detalle_form.producto.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Cantidad</label>
+                                {{ detalle_form.cantidad }}
+                                {% if detalle_form.cantidad.errors %}
+                                <div class="text-danger small mt-1">{{ detalle_form.cantidad.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card p-3 product-help-card">
+                <h3 class="h5 mb-3">Productos disponibles</h3>
+                <div class="available-products">
+                    {% for producto in productos_disponibles %}
+                    <div class="available-product-item">
+                        <strong>{{ producto.nombre|title }}</strong>
+                        <span>Precio: COP {{ producto.precio|floatformat:3 }}</span>
+                        <span>Stock: {{ producto.stock }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-form-actions mt-3">
+        <button class="btn btn-success">Guardar</button>
+        <a href="{% url 'listar_pedidos' %}" class="btn btn-secondary">Volver</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="mb-4">
+    <h2 class="page-title mb-1">Eliminar Producto</h2>
+    <p class="page-subtitle mb-0">Confirma esta accion antes de borrar el producto.</p>
+</div>
+
+<div class="card p-4 shadow">
+    <p>
+        Estas seguro de que deseas eliminar el producto
+        <strong>{{ producto.nombre|title }}</strong>?
+    </p>
+
+    <form method="post" class="app-inline-form">
+        {% csrf_token %}
+        <div class="app-form-actions">
+            <button type="submit" class="btn btn-danger">Si, eliminar</button>
+            <a href="{% url 'listar_productos' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+    {% if error %}
+    <p class="text-danger">{{ error }}</p>
+    {% endif %}
+    
+</div>
+{% endblock %}

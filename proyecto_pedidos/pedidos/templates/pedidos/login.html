@@ -1,0 +1,130 @@
+{% extends "pedidos/base.html" %}
+{% block nav %}{% endblock nav %}
+
+{% block contenido %}
+<style>
+    /* Usamos un ID único para aislar los estilos y evitar conflictos */
+    #login-section-container {
+        min-height: 90vh;
+        /* Ajuste para que no choque con posibles footers */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Inter', sans-serif;
+        background: #f3f4f6;
+        /* Gris muy claro de fondo */
+    }
+
+    #login-section-container .login-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #e5e7eb;
+    }
+
+    #login-section-container h1 {
+        color: #2563eb;
+        font-size: 1.875rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    #login-section-container .subtitle {
+        color: #6b7280;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    /* Estilo forzado para los inputs que genera Django {{ field }} */
+    #login-section-container .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    #login-section-container label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.4rem;
+    }
+
+    #login-section-container input {
+        width: 100% !important;
+        /* !important para ganar a estilos de base.html */
+        padding: 0.75rem 1rem !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 0.75rem !important;
+        outline: none !important;
+        transition: all 0.2s;
+        box-sizing: border-box;
+    }
+
+    #login-section-container input:focus {
+        border-color: #2563eb !important;
+        ring: 2px solid #bfdbfe !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    }
+
+    #login-section-container .error-msg {
+        color: #dc2626;
+        font-size: 0.75rem;
+        font-style: italic;
+        margin-top: 0.5rem;
+    }
+
+    #login-section-container .btn-submit {
+        width: 100%;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        padding: 0.8rem;
+        border-radius: 0.75rem;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+        margin-top: 1rem;
+    }
+
+    #login-section-container .btn-submit:hover {
+        background: #1d4ed8;
+    }
+
+    #login-section-container .btn-submit:active {
+        transform: scale(0.98);
+    }
+</style>
+
+<section id="login-section-container">
+    <div class="login-card">
+        <div class="text-center">
+            <h1>Bienvenido</h1>
+            <p class="subtitle">Inicia sesión en tu cuenta</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{field.id_for_label}}">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+            </div>
+            {% endfor %}
+
+            {% if error %}
+            <p class="error-msg">{{error.detail.message}}</p>
+            {% endif %}
+
+            <button type="submit" class="btn-submit">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock contenido %}

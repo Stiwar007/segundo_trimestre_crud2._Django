@@ -1,0 +1,33 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="mb-4">
+    <h2 class="page-title mb-1">Detalle del Pedido</h2>
+    <p class="page-subtitle mb-0">Revisa la informacion completa antes de editar o descargar el reporte.</p>
+</div>
+
+<div class="card p-4 shadow">
+    <p><strong>ID:</strong> {{ pedido.id }}</p>
+    <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
+    <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+    <p><strong>Estado:</strong> {{ pedido.estado }}</p>
+    <p><strong>Total:</strong> COP {{ pedido.total|floatformat:3 }}</p>
+
+    <h4 class="mt-4">Productos del pedido</h4>
+    <ul class="list-group">
+        {% for detalle in pedido.detalles.all %}
+        <li class="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <span>{{ detalle.producto.nombre }} x {{ detalle.cantidad }}</span>
+            <span>COP {{ detalle.subtotal|floatformat:3 }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item">Este pedido no tiene productos asociados.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="app-form-actions mt-3">
+        <a href="{% url 'listar_pedidos' %}" class="btn btn-secondary">Volver</a>
+        <a href="{% url 'reporte_pedido_pdf' pedido.id %}" class="btn btn-success">Descargar PDF</a>
+    </div>
+</div>
+{% endblock %}

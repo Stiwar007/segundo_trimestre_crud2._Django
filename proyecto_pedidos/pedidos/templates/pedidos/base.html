@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Pedidos</title>
+    <link href="{% static 'pedidos/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'pedidos/css/custom.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    {% block nav %}
+    {% include "pedidos/navbar.html" %}
+    {% endblock nav %}
+    <main class="content-card">
+        {% block contenido %}
+        {% endblock contenido %}
+    </main>
+    </div>
+    </div>
+</body>
+
+</html>

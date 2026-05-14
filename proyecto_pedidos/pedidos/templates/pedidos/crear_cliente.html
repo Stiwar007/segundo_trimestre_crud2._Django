@@ -1,0 +1,18 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="mb-4">
+    <h2 class="page-title mb-1">Crear Cliente</h2>
+    <p class="page-subtitle mb-0">Completa los datos del cliente para poder usarlo en los pedidos.</p>
+</div>
+
+<form method="POST" class="card p-4 shadow app-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="app-form-actions mt-3">
+        <button class="btn btn-success">Guardar</button>
+        <a href="{% url 'listar_clientes' %}" class="btn btn-secondary">Volver</a>
+    </div>
+</form>
+{% endblock %}

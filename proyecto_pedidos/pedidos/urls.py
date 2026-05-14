@@ -1,0 +1,36 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('clientes/', views.listar_clientes, name='listar_clientes'),
+    path('clientes/crear/', views.crear_cliente, name='crear_cliente'),
+    path('clientes/editar/<int:pk>/',
+         views.actualizar_cliente, name='actualizar_cliente'),
+    path('clientes/eliminar/<int:pk>/',
+         views.eliminar_cliente, name='eliminar_cliente'),
+    path('clientes/reporte/<int:pk>/',
+         views.reporte_cliente_pdf, name='reporte_cliente_pdf'),
+    path('clientes/reporte/excel/<int:pk>/',
+         views.reporte_cliente_excel, name='reporte_cliente_excel'),
+    path('productos/', views.listar_productos, name='listar_productos'),
+    path('productos/crear/', views.crear_producto, name='crear_producto'),
+    path('productos/editar/<int:pk>/',
+         views.actualizar_producto, name='actualizar_producto'),
+    path('productos/eliminar/<int:pk>/',
+         views.eliminar_producto, name='eliminar_producto'),
+    path('pedidos/', views.listar_pedidos, name='listar_pedidos'),
+    path('pedidos/crear/', views.crear_pedido, name='crear_pedido'),
+    path('pedidos/<int:pk>/', views.ver_pedido, name='ver_pedido'),
+    path('pedidos/editar/<int:pk>/',
+         views.actualizar_pedido, name='actualizar_pedido'),
+    path('pedidos/eliminar/<int:pk>/',
+         views.eliminar_pedido, name='eliminar_pedido'),
+    path('pedidos/reporte/<int:pk>/',
+         views.reporte_pedido_pdf, name='reporte_pedido_pdf'),
+    path('pedidos/reporte/excel/<int:pk>/', views.reporte_pedido_excel,
+         name='reporte_pedido_excel'),
+    path('', views.login, name='login'),
+    path('logout/', views.logout, name='logout'),
+    # El atributo 'name' DEBE ser exactamente 'dashboard'
+    path('dashboard/', views.listar_pedidos, name='dashboard'),
+]

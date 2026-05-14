@@ -1,0 +1,77 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="page-title mb-1">Listado de Clientes</h2>
+        <p class="page-subtitle mb-0">Registra y administra los clientes antes de crear pedidos.</p>
+    </div>
+    <a href="{% url 'crear_cliente' %}" class="btn btn-primary">Crear Cliente</a>
+</div>
+
+<div class="table-responsive responsive-table-shell">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Direccion</th>
+                <th>Telefono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td data-label="ID">{{ cliente.id }}</td>
+                <td data-label="Nombre">{{ cliente.nombre }}</td>
+                <td data-label="Correo">{{ cliente.correo }}</td>
+                <td data-label="Direccion">{{ cliente.direccion }}</td>
+                <td data-label="Telefono">{{ cliente.telefono }}</td>
+                <td data-label="Acciones">
+                    <div class="d-flex flex-wrap gap-2 action-buttons">
+                        <a href="{% url 'actualizar_cliente' cliente.id %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eliminar_cliente' cliente.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                        <a href="{% url 'reporte_cliente_pdf' cliente.id %}" class="btn btn-sm btn-success">PDF</a>
+                        <a href="{% url 'reporte_cliente_excel' cliente.id %}" class="btn btn-sm btn-secondary">Excel</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No hay clientes registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if page %}
+<div class="d-flex justify-content-center">
+    <ul class="pagination">
+        {% if page.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page.previous_page_number }}">&laquo;</a>
+        </li>
+        {% endif %}
+
+        {% for i in page.paginator.page_range %}
+        <li class="page-item {% if page.number == i %}active{% endif %}">
+            <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+        </li>
+        {% endfor %}
+
+        {% if page.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page.next_page_number }}">&raquo;</a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+
+<div class="text-center">
+    {{ page.number }} de {{ page.paginator.num_pages }}
+</div>
+{% endif %}
+{% endblock %}

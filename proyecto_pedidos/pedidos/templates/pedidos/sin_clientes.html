@@ -1,0 +1,14 @@
+{% extends "pedidos/base.html" %}
+
+{% block contenido %}
+<div class="card p-4 shadow">
+    <h2 class="page-title mb-3">Primero crea un cliente</h2>
+    <p class="page-subtitle mb-4">
+        Para registrar un pedido necesitas tener al menos un cliente guardado en el sistema.
+    </p>
+    <div class="app-form-actions">
+        <a href="{% url 'crear_cliente' %}" class="btn btn-primary">Crear Cliente</a>
+        <a href="{% url 'listar_clientes' %}" class="btn btn-secondary">Ver Clientes</a>
+    </div>
+</div>
+{% endblock %}
